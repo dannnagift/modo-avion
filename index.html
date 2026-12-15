@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MODO AVIÓN — Experiencia Narrativa Interactiva</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <header id="hud" class="hud hidden" aria-label="Estado de la historia">
+    <div class="hud-brand">
+      <span class="pulse-dot"></span>
+      <span>MODO AVIÓN</span>
+    </div>
+
+    <div class="hud-stats">
+      <div class="stat-pill" title="Nivel de autenticidad emocional">
+        <span>Autenticidad</span>
+        <div class="bar-track"><div id="bar-autenticidad" class="bar-fill fill-coral"></div></div>
+      </div>
+      <div class="stat-pill" title="Control de imagen y compostura">
+        <span>Compostura</span>
+        <div class="bar-track"><div id="bar-compostura" class="bar-fill fill-gold"></div></div>
+      </div>
+    </div>
+
+    <div class="hud-actions">
+      <button id="btn-bitacora" class="btn-ghost" type="button" aria-haspopup="dialog">
+        Bitácora (<span id="count-decisiones">0</span>)
+      </button>
+      <button id="btn-reiniciar-hud" class="btn-ghost" type="button">Reiniciar</button>
+    </div>
+  </header>
+
+  <main id="app" class="app-container">
+    <section id="screen-intro" class="screen active" aria-labelledby="intro-title">
+      <div class="intro-card">
+        <p class="eyebrow">EXPERIENCIA NARRATIVA EN PRIMERA PERSONA</p>
+        <h1 id="intro-title" class="main-title">MODO AVIÓN</h1>
+        <p class="intro-synopsis">
+          Son las 11:42 p. m. La ciudad brilla con promesas de una noche inolvidable, pero detrás de cada mirada segura hay una decisión silenciosa: 
+          <strong>¿hasta dónde estás dispuesta a fingir que nada te afecta para seguir siendo el centro de atención?</strong>
+        </p>
+        <div class="intro-controls">
+          <button id="btn-start" class="btn-primary" type="button">Entrar en la historia</button>
+          <button id="btn-continue" class="btn-secondary hidden" type="button">Continuar partida guardada</button>
+        </div>
+        <p id="endings-badge" class="endings-counter">Finales descubiertos: 0 / 3</p>
+      </div>
+    </section>
+
+    <section id="screen-character" class="screen" aria-labelledby="char-title">
+      <div class="narrative-panel">
+        <span class="tag">ACTO I · EL REFLEJO</span>
+        <h2 id="char-title" class="section-title">Soy Valeria. Hoy todos esperan que me porte bonito.</h2>
+        <div class="monologue">
+          <p>
+            Llevo tres semanas jugando al empate con Mateo. Ni él admite que me busca, ni yo admito que miro si vio mis historias a los dos minutos de subirlas.
+          </p>
+          <p>
+            Esta noche inauguran una terraza en el piso 18. Él va a estar ahí. Yo tengo dos opciones: ponerme mi mejor sonrisa de <em>"no necesito a nadie"</em> o descubrir qué pasa cuando dejo de actuar.
+          </p>
+        </div>
+        <div class="panel-footer">
+          <button id="btn-to-explore" class="btn-primary" type="button">Comenzar la noche →</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-explore" class="screen" aria-labelledby="scene-name">
+      <div class="explore-layout">
+        <nav class="location-tabs" aria-label="Escenarios disponibles">
+          <button class="loc-tab active" data-scene="tocador" type="button">01. El Tocador</button>
+          <button class="loc-tab" data-scene="barra" type="button">02. La Barra</button>
+          <button class="loc-tab" data-scene="balcon" type="button">03. El Balcón</button>
+        </nav>
+
+        <div class="stage-wrapper">
+          <div id="stage-canvas" class="stage-canvas" role="region" aria-label="Escenario interactivo">
+            <div id="stage-art" class="stage-art"></div>
+            <div id="hotspots-layer" class="hotspots-layer"></div>
+          </div>
+
+          <div class="stage-caption">
+            <div>
+              <h2 id="scene-name" class="scene-heading">El Tocador</h2>
+              <p id="scene-desc" class="scene-subtext">Tu cuarto antes de salir. El perfume, el espejo y una pantalla encendida.</p>
+            </div>
+            <div class="progress-indicator">
+              <span>Pistas exploradas: <strong id="clues-progress">0/6</strong></span>
+              <button id="btn-trigger-decision" class="btn-primary hidden" type="button">Afrontar el momento →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-decision" class="screen" aria-labelledby="decision-title">
+      <div class="decision-container">
+        <span id="decision-act-tag" class="tag">ENCRUCIJADA NARRATIVA</span>
+        <h2 id="decision-title" class="section-title">Título de la decisión</h2>
+        <p id="decision-context" class="decision-body">Contexto de la situación...</p>
+        
+        <div id="choices-grid" class="choices-grid" role="group" aria-label="Opciones disponibles"></div>
+
+        <div id="consequence-box" class="consequence-box hidden" aria-live="polite">
+          <p id="consequence-text"></p>
+          <button id="btn-after-decision" class="btn-primary" type="button">Continuar</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-ending" class="screen" aria-labelledby="ending-title">
+      <div class="ending-card">
+        <span id="ending-badge" class="tag">DESENLACE</span>
+        <h2 id="ending-title" class="main-title ending-heading">Título del Final</h2>
+        <p id="ending-story" class="ending-narrative"></p>
+        
+        <div class="reflection-box">
+          <h3>Reflexión de Valeria</h3>
+          <p id="ending-reflection"></p>
+        </div>
+
+        <div class="ending-summary">
+          <h4>Tus decisiones esta noche:</h4>
+          <ul id="ending-choices-list"></ul>
+        </div>
+
+        <div class="ending-actions">
+          <button id="btn-restart-ending" class="btn-primary" type="button">Volver a vivir la noche</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="modal-object" class="custom-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <span id="modal-tag" class="tag">OBJETO</span>
+        <button id="btn-close-modal" class="btn-close" type="button" aria-label="Cerrar ventana">✕</button>
+      </div>
+      <h3 id="modal-title" class="modal-title">Nombre del objeto</h3>
+      <p id="modal-text" class="modal-body"></p>
+      <p id="modal-unlock-note" class="unlock-note hidden"></p>
+      <div class="modal-footer">
+        <button id="btn-confirm-modal" class="btn-primary" type="button">Guardar pensamiento</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="modal-bitacora" class="custom-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <span class="tag">MEMORIA DE LA NOCHE</span>
+        <button id="btn-close-bitacora" class="btn-close" type="button" aria-label="Cerrar bitácora">✕</button>
+      </div>
+      <h3 class="modal-title">Registro de acciones</h3>
+      <ul id="bitacora-list" class="bitacora-list">
+        <li class="empty-msg">Aún no has tomado decisiones definitivas.</li>
+      </ul>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
